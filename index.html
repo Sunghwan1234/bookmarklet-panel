@@ -73,6 +73,8 @@
                 <input type="text" id="test-input" placeholder="Type something...">
                 <button type="submit">Submit Form</button>
             </form>
+            <button onclick="buttonAdd()"">Try This Button</button>
+            <p id="addButtonText">0</p>
         </section>
 
         <section class="test-zone">
@@ -85,6 +87,14 @@
     <footer>
         <p>Console helper: Press <code>F12</code> or <code>Ctrl+Shift+I</code> (Cmd+Option+I on Mac) to watch for errors while running your bookmarklet.</p>
     </footer>
+
+    <script>
+        let buttonVar = 0;
+        function buttonAdd() {
+            buttonVar++;
+            document.getElementById('addButtonText').textContent = buttonVar;
+        }
+    </script>
 
 </body>
 </html>

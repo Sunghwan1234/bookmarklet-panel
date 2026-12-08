@@ -87,6 +87,8 @@ javascript: (function () {
         return Array.from(elements);
     }
 
+    const gvars = {};
+
     const controls = {
         editPage: {
             controlType: "labeled", label: "Edit Page", element: "input",
@@ -101,6 +103,38 @@ javascript: (function () {
             type: 'checkbox', checked: false, id: 'showLog',
             onchange: function () {
                 log_el.style.display = this.checked ? 'block' : 'none';
+            }
+        },
+        toggleAutoClicker: {
+            controlType: "labeled", label: "Toggle AutoClicker", element: "input",
+            type: 'checkbox', checked: false, id: "toggleAutoClicker",
+            onchange: function() {
+                gvars.autoClick = this.checked;
+            }
+        },
+        selectAutoClickingElement: {
+            controlType: "simple", element: "button", textContent: "Select Autoclicking Element",
+            onclick: function() {
+                var DELAY = 100;
+                selectElement(function(e) {
+                    if(!e.isTrusted) {
+                        return;
+                    }
+                    e.preventDefault();
+                    if(e.target.classList.contains("auto-clicker-target")) {
+                        e.target.classList.remove("auto-clicker-target");
+                    } else {
+                        e.target.classList.add("auto-clicker-target");
+                    }
+                    
+                    autoClick(e.target);
+                });
+                function autoClick(element) {
+                    if(element.classList.contains("auto-clicker-target")) {
+                        if (gvars.autoClick) {element.click();}
+                        setTimeout(function(){ autoClick(element); }, DELAY);
+                    }
+                }
             }
         },
         stopAllFetch: {
@@ -184,7 +218,7 @@ javascript: (function () {
             onclick: function () {container.remove();},
         },
     };
-
+    // for every control
     for (const [key, value] of Object.entries(controls)) {
         if (typeof value === "function") {
             const el = document.createElement("button");
